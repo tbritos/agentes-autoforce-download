@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoForce Agentes</title>
+<meta name="description" content="Seu time de agentes de IA, no seu computador. Baixe para Mac.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#020617">
+<link rel="icon" href="agentes-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #020617;
+    --bg-2: #050b1f;
+    --surface: #0a1228;
+    --surface-2: #0f1934;
+    --surface-3: #16224a;
+    --line: rgba(148, 170, 255, .12);
+    --line-2: rgba(148, 170, 255, .22);
+    --text: #eef2ff;
+    --muted: #93a0c4;
+    --faint: #5d6a91;
+    --blue: #456cec;
+    --cta: #1440ff;
+    --cta-hover: #2a52ff;
+    --ok: #34d399;
+    --amber: #fbbf24;
+    --radius: 18px;
+    --shadow: 0 40px 120px -30px rgba(20, 64, 255, .45), 0 20px 60px -20px rgba(0, 0, 0, .7);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 28px; } }
+
+  /* ---------- top bar ---------- */
+  .top { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.4) blur(14px); background: color-mix(in srgb, var(--bg) 72%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  .top.scrolled { border-bottom-color: var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .nav { display: flex; align-items: center; gap: 6px; }
+  .nav a { color: var(--muted); font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 10px; transition: color .2s, background .2s; }
+  .nav a:hover { color: var(--text); background: var(--surface); }
+  .nav .mini-cta { color: #fff; background: var(--cta); }
+  .nav .mini-cta:hover { background: var(--cta-hover); color: #fff; }
+  @media (max-width: 640px) { .nav a:not(.mini-cta) { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: 56px 0 120px; overflow-x: clip; }
+  .halo { position: absolute; inset: -10% -20% auto auto; width: 900px; height: 900px; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(20, 64, 255, .38), rgba(69, 108, 236, .12) 45%, transparent 70%); filter: blur(10px); z-index: 0; }
+  .grid-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px; mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 65%); }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #c7d3ff; background: rgba(69,108,236,.12); border: 1px solid var(--line-2); padding: 6px 12px 6px 8px; border-radius: 999px; }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(52,211,153,.18); }
+  h1 { font-size: clamp(42px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -.035em; margin: 20px 0 20px; font-weight: 800; }
+  h1 .grad { background: linear-gradient(100deg, #fff 10%, #9db3ff 55%, #456cec 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(17px, 1.6vw, 19px); color: var(--muted); max-width: 30em; margin: 0 0 32px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px; padding: 15px 22px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); transition: transform .2s var(--ease), background .2s, border-color .2s, box-shadow .2s; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--blue); }
+  .btn:focus-visible, .tab:focus-visible, .nav a:focus-visible, .rail-btn:focus-visible { outline: 2px solid #9db3ff; outline-offset: 3px; }
+  .btn.primary { background: var(--cta); border-color: var(--cta); color: #fff; box-shadow: 0 12px 40px -10px rgba(20,64,255,.7); }
+  .btn.primary:hover { background: var(--cta-hover); }
+  .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; border-color: var(--line); }
+  .btn small { display: block; font-size: 12px; font-weight: 500; opacity: .75; line-height: 1.1; margin-top: 2px; }
+  .support { color: var(--faint); font-size: 14px; margin: 16px 0 0; }
+  .more { display: inline-flex; gap: 6px; align-items: center; margin-top: 28px; color: var(--muted); font-size: 14px; font-weight: 500; }
+  .more:hover { color: var(--text); }
+
+  /* ---------- app mock ---------- */
+  .stage { position: relative; perspective: 1600px; }
+  .window { position: relative; background: linear-gradient(180deg, #0d1631, #080f24); border: 1px solid var(--line-2); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; transform: rotateY(-8deg) rotateX(4deg); transform-style: preserve-3d; transition: transform .8s var(--ease); }
+  .stage:hover .window { transform: rotateY(-3deg) rotateX(2deg); }
+  @media (prefers-reduced-motion: reduce) { .window, .stage:hover .window { transform: none; } }
+  .titlebar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.02); }
+  .titlebar i { width: 11px; height: 11px; border-radius: 50%; background: #2a3558; }
+  .titlebar i:nth-child(1) { background: #ff5f57; } .titlebar i:nth-child(2) { background: #febc2e; } .titlebar i:nth-child(3) { background: #28c840; }
+  .titlebar span { margin-left: 10px; font-size: 12px; color: var(--faint); font-weight: 500; }
+  .titlebar .sample { margin-left: auto; font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+  .app { display: grid; grid-template-columns: 52px 1fr; min-height: 420px; }
+  .rail { border-right: 1px solid var(--line); padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 10px; background: rgba(0,0,0,.15); }
+  .rail b { width: 30px; height: 30px; border-radius: 9px; background: var(--surface-2); display: block; border: 1px solid var(--line); }
+  .rail b.on { background: rgba(69,108,236,.25); border-color: rgba(69,108,236,.6); }
+  .rail .limit { margin-top: auto; width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--ok); border-right-color: var(--surface-3); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #c7d3ff; }
+  .main { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
+  .chat-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+  .chat-head h4 { margin: 0; font-size: 14px; font-weight: 600; }
+  .faces { display: flex; }
+  .faces img { width: 26px; height: 26px; border-radius: 50%; background: var(--surface-3); border: 2px solid #0b1430; margin-left: -8px; object-fit: contain; }
+  .tag { font-size: 11px; color: var(--faint); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+  .msgs { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { display: flex; gap: 10px; align-items: flex-start; opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .msg.in { opacity: 1; transform: none; }
+  .msg img { width: 30px; height: 30px; flex: none; object-fit: contain; }
+  .msg .b { background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px 14px 14px 14px; padding: 8px 12px; font-size: 13.5px; max-width: 34ch; }
+  .msg .b strong { display: block; font-size: 12px; color: #9db3ff; font-weight: 600; margin-bottom: 1px; }
+  .msg.me { flex-direction: row-reverse; }
+  .msg.me .b { background: var(--cta); border-color: var(--cta); border-radius: 14px 4px 14px 14px; color: #fff; }
+  .approval { margin: 0 120px 16px 18px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(251,191,36,.35); background: rgba(251,191,36,.06); display: flex; align-items: center; gap: 12px; opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .approval.in { opacity: 1; transform: none; }
+  .approval .t { flex: 1; min-width: 0; }
+  .approval .t b { display: block; font-size: 13.5px; }
+  .approval .t span { font-size: 12px; color: var(--amber); }
+  .approval a { font-size: 12.5px; font-weight: 600; background: #fff; color: #0b1430; padding: 7px 12px; border-radius: 9px; white-space: nowrap; }
+  .composer { margin: 0 18px 16px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--faint); display: flex; justify-content: space-between; }
+  .mascot { position: absolute; width: clamp(130px, 15vw, 190px); right: -70px; bottom: -96px; z-index: 3; filter: drop-shadow(0 30px 30px rgba(0,0,0,.55)); animation: bob 5s ease-in-out infinite; }
+  .mascot-2 { position: absolute; width: clamp(80px, 9vw, 112px); left: -40px; top: 34%; z-index: 3; filter: drop-shadow(0 20px 20px rgba(0,0,0,.5)); animation: bob 6s ease-in-out -2s infinite; }
+  @keyframes bob { 50% { transform: translateY(-12px) rotate(-2deg); } }
+  @media (prefers-reduced-motion: reduce) { .mascot, .mascot-2, .install .crew img { animation: none !important; } }
+
+  @media (max-width: 920px) {
+    .hero { padding-top: 28px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
+    .window { transform: none; }
+    .mascot { right: -6px; bottom: -60px; }
+    .approval { margin-right: 18px; }
+    .mascot-2 { left: -10px; top: auto; bottom: 30%; }
+  }
+  @media (max-width: 560px) {
+    .app { grid-template-columns: 1fr; }
+    .rail { display: none; }
+    .btn { width: 100%; justify-content: center; }
+    .mascot-2 { display: none; }
+  }
+
+  /* ---------- sections ---------- */
+  section { position: relative; padding: 112px 0; }
+  .s-head { max-width: 720px; margin-bottom: 48px; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+  h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.06; letter-spacing: -.03em; margin: 12px 0 16px; font-weight: 800; }
+  .s-head p { color: var(--muted); font-size: 18px; margin: 0; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal, .msg, .approval { opacity: 1 !important; transform: none !important; transition: none !important; } }
+
+  /* team strip */
+  .team-wrap { position: relative; }
+  .team { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 16px) / 4); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px 2px 24px; }
+  .team::-webkit-scrollbar { display: none; }
+  .agent { scroll-snap-align: start; position: relative; background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line); border-radius: 22px; padding: 22px 20px 22px; overflow: hidden; transition: border-color .25s, transform .25s var(--ease); }
+  .agent::before { content: ""; position: absolute; inset: -40% -20% auto; height: 70%; background: radial-gradient(closest-side, rgba(69,108,236,.28), transparent); opacity: .7; transition: opacity .25s; }
+  .agent:hover, .agent:focus-within { border-color: rgba(69,108,236,.7); }
+  .agent:hover::before { opacity: 1; }
+  .agent .pic { position: relative; height: 170px; display: grid; place-items: center; margin-bottom: 12px; }
+  .agent .pic img { height: 160px; width: auto; transition: transform .35s var(--ease); filter: drop-shadow(0 18px 22px rgba(0,0,0,.5)); }
+  .agent:hover .pic img { transform: translateY(-4px) scale(1.03); }
+  .agent h3 { margin: 0 0 4px; font-size: 18px; letter-spacing: -.01em; }
+  .agent p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .agent .model { position: absolute; top: 16px; right: 16px; font-size: 11px; font-weight: 600; color: #c7d3ff; background: rgba(2,6,23,.6); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 9px; }
+  .team-ctrl { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+  .rail-btn { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; transition: border-color .2s, background .2s; }
+  .rail-btn:hover { border-color: var(--blue); background: var(--surface-2); }
+  .rail-btn svg { width: 18px; height: 18px; }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .point { border-top: 1px solid var(--line-2); padding-top: 18px; }
+  .point b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .point span { color: var(--muted); font-size: 15px; }
+  @media (max-width: 920px) { .team { grid-auto-columns: calc((100% - 16px) / 2.15); } }
+  @media (max-width: 560px) { .team { grid-auto-columns: 78%; } .points { grid-template-columns: 1fr; } }
+
+  /* work tabs */
+  .tabs { display: inline-flex; gap: 4px; padding: 5px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 20px; flex-wrap: wrap; }
+  .tab { font: inherit; font-weight: 600; font-size: 15px; color: var(--muted); background: none; border: 0; padding: 9px 18px; border-radius: 10px; cursor: pointer; transition: color .18s, background .18s; }
+  .tab[aria-selected="true"] { background: var(--surface-3); color: var(--text); }
+  .work { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: center; }
+  .work-copy h3 { font-size: 28px; letter-spacing: -.02em; margin: 0 0 10px; line-height: 1.15; }
+  .work-copy p { color: var(--muted); margin: 0; font-size: 17px; }
+  .panel { transition: opacity .18s ease; }
+  .panel.fade { opacity: 0; }
+  .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 18px; }
+  .col { background: rgba(0,0,0,.18); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .col-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+  .col-h img { width: 26px; height: 26px; object-fit: contain; }
+  .col-h .n { margin-left: auto; font-size: 11px; color: var(--faint); }
+  .card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 12.5px; }
+  .card .bar { height: 4px; border-radius: 4px; background: var(--surface-3); margin-top: 8px; overflow: hidden; }
+  .card .bar i { display: block; height: 100%; background: var(--blue); border-radius: 4px; }
+  .card.you { border-color: rgba(251,191,36,.45); }
+  .card.you em { font-style: normal; color: var(--amber); font-size: 11px; font-weight: 600; display: block; margin-top: 4px; }
+  .flow { padding: 28px 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; min-height: 300px; }
+  .step { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 14px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); width: 128px; text-align: center; font-size: 13px; font-weight: 600; }
+  .step img { width: 56px; height: 56px; object-fit: contain; }
+  .step .ico { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(251,191,36,.12); color: var(--amber); }
+  .step .ico svg { width: 26px; height: 26px; }
+  .step.you { border-color: rgba(251,191,36,.5); box-shadow: 0 0 0 4px rgba(251,191,36,.08); }
+  .step small { font-weight: 500; color: var(--faint); font-size: 11.5px; }
+  .arrow { color: var(--faint); font-size: 18px; }
+  .data { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; padding: 18px; min-height: 300px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; color: var(--faint); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  .pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .pill.ok { background: rgba(52,211,153,.14); color: var(--ok); }
+  .pill.wip { background: rgba(69,108,236,.18); color: #9db3ff; }
+  .chart { background: rgba(0,0,0,.18); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; }
+  .chart b { font-size: 12.5px; }
+  .bars { flex: 1; display: flex; align-items: flex-end; gap: 10px; padding-top: 14px; min-height: 160px; }
+  .bars div { flex: 1; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #6f8cff, #1440ff); transform-origin: bottom; transform: scaleY(0); transition: transform .9s var(--ease); }
+  .panel.on .bars div { transform: scaleY(1); }
+  .bars-lab { display: flex; gap: 10px; font-size: 11px; color: var(--faint); margin-top: 6px; }
+  .bars-lab span { flex: 1; text-align: center; }
+  @media (max-width: 920px) { .work { grid-template-columns: 1fr; gap: 24px; } }
+  @media (max-width: 560px) {
+    .board { grid-template-columns: 1fr; } .board .col:nth-child(n+2) { display: none; }
+    .data { grid-template-columns: 1fr; } .data .chart { display: none; }
+    .arrow { transform: rotate(90deg); }
+  }
+
+  /* extras */
+  .extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .extra { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px 24px 26px; overflow: hidden; min-height: 220px; }
+  .extra img { position: absolute; width: 96px; right: 14px; top: 14px; filter: drop-shadow(0 12px 14px rgba(0,0,0,.45)); }
+  .extra .lab { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+  .extra h3 { font-size: 21px; letter-spacing: -.01em; margin: 70px 0 8px; line-height: 1.2; }
+  .extra p { color: var(--muted); margin: 0; font-size: 15px; }
+  .extra .fine { margin-top: 10px; font-size: 13px; color: var(--faint); }
+  @media (max-width: 920px) { .extras { grid-template-columns: 1fr; } }
+
+  /* install */
+  .install { position: relative; border: 1px solid var(--line-2); border-radius: 28px; padding: clamp(28px, 5vw, 64px); background: radial-gradient(120% 120% at 100% 0%, rgba(20,64,255,.22), transparent 55%), linear-gradient(180deg, var(--surface-2), var(--bg-2)); overflow: hidden; }
+  .install .crew { position: absolute; right: clamp(16px, 3vw, 48px); top: 52%; transform: translateY(-50%); display: flex; align-items: flex-end; pointer-events: none; }
+  .install .crew img { width: clamp(80px, 8vw, 115px); margin-left: -26px; filter: drop-shadow(0 24px 24px rgba(0,0,0,.55)); animation: bob 6s ease-in-out infinite; }
+  .install .crew img:nth-child(2) { width: clamp(120px, 12vw, 175px); z-index: 1; animation-delay: -2s; }
+  .install .crew img:nth-child(3) { animation-delay: -4s; }
+  @media (max-width: 1180px) { .install .crew { display: none; } }
+  .install h2 { max-width: 15ch; }
+  .os-tabs { margin: 8px 0 22px; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0 0 32px; padding: 0; display: grid; gap: 12px; max-width: 560px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 58px; border: 1px solid var(--line); border-radius: 14px; background: rgba(2,6,23,.45); }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 13px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--cta); color: #fff; }
+  ol.steps li > b { display: block; }
+  ol.steps span { color: var(--muted); font-size: 15px; }
+  kbd { font: 13px ui-monospace, Menlo, monospace; background: var(--surface-3); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; color: var(--text); }
+  .reqs { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 22px; font-size: 14px; color: var(--muted); }
+  .reqs b { color: var(--text); }
+
+  footer { padding: 40px 0 56px; color: var(--faint); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 28px; }
+  footer img { height: 20px; opacity: .85; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="agentes-icon.svg" alt=""> AutoForce Agentes</a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#equipe">Por dentro</a>
+      <a href="#instalar">Como instalar</a>
+      <a class="mini-cta" href="#instalar" data-download>Baixar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span><span id="ver">Versão 0.20.2 · atualiza sozinho</span></span>
+        <h1><span class="grad">Seu time.</span><br>No seu computador.</h1>
+        <p class="lead">Agentes com memória, ferramentas e responsabilidades próprias. Converse, distribua tarefas e acompanhe o trabalho em um só app.</p>
+        <div class="ctas">
+          <a class="btn primary" data-mac href="https://github.com/tbritos/agentes-autoforce-releases/releases/latest/download/AutoForce-Agentes-mac.dmg">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
+            <span>Baixar para Mac</span>
+          </a>
+          <a class="btn" data-win href="#instalar" aria-disabled="true" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zm0 13 7.5 1v-7H3zm8.5 1.1L21 21v-8.5h-9.5zm0-15.2v7.1H21V3z"/></svg>
+            <span data-win-label>Windows · Em breve</span>
+          </a>
+        </div>
+        <p class="support">Para Mac com chip Apple e macOS 26 ou superior. O download pede login no GitHub.</p>
+        <a class="more" href="#equipe">Veja como funciona <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="stage">
+        <img class="mascot-2" src="bots/developer.webp" alt="" aria-hidden="true">
+        <div class="window" role="img" aria-label="Exemplo do app: uma conversa em grupo com agentes e um pedido de aprovação">
+          <div class="titlebar"><i></i><i></i><i></i><span>AutoForce Agentes</span><span class="sample">Exemplo de uso</span></div>
+          <div class="app">
+            <div class="rail" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b><b></b><span class="limit">73</span></div>
+            <div class="main">
+              <div class="chat-head">
+                <h4>Próxima entrega</h4>
+                <div class="faces"><img src="bots/sunglasses.webp" alt=""><img src="bots/developer.webp" alt=""><img src="bots/artist.webp" alt=""></div>
+              </div>
+              <div class="msgs" id="msgs">
+                <div class="msg me"><div class="b">Preparem a próxima atualização do site.</div></div>
+                <div class="msg"><img src="bots/developer.webp" alt=""><div class="b"><strong>Dev</strong>Ajustes prontos para revisão.</div></div>
+                <div class="msg"><img src="bots/artist.webp" alt=""><div class="b"><strong>Direção de arte</strong>Revisei a composição e os estados dos botões.</div></div>
+                <div class="msg"><img src="bots/sunglasses.webp" alt=""><div class="b"><strong>Autopilot</strong>A entrega está pronta para sua aprovação.</div></div>
+              </div>
+              <div class="approval" id="approval">
+                <div class="t"><b>Revisar atualização</b><span>Aguardando você</span></div>
+                <a href="#equipe">Ver entrega</a>
+              </div>
+              <div class="composer" aria-hidden="true"><span>Escreva para o time…</span><span>↑</span></div>
+            </div>
+          </div>
+        </div>
+        <img class="mascot" src="bots/sunglasses.webp" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <section id="equipe">
+    <div class="wrap">
+      <div class="s-head reveal">
+        <span class="kicker">A equipe</span>
+        <h2>Cada agente tem seu papel. E lembra do contexto.</h2>
+        <p>Defina as instruções, escolha o modelo e dê a cada agente uma responsabilidade. Quando o trabalho pedir mais gente, reúna todos na mesma conversa.</p>
+      </div>
+      <div class="team-wrap reveal">
+        <div class="team" id="team" tabindex="0" aria-label="Agentes">
+          <article class="agent"><span class="model">Claude</span><div class="pic"><img src="bots/sunglasses.webp" alt="Autopilot de óculos escuros" loading="lazy"></div><h3>Autopilot</h3><p>Organiza as demandas e acompanha as entregas.</p></article>
+          <article class="agent"><span class="model">Codex</span><div class="pic"><img src="bots/developer.webp" alt="Agente Dev" loading="lazy"></div><h3>Dev</h3><p>Revisa o código e prepara correções.</p></article>
+          <article class="agent"><span class="model">Claude</span><div class="pic"><img src="bots/detective.webp" alt="Agente de Pesquisa" loading="lazy"></div><h3>Pesquisa</h3><p>Investiga o assunto e reúne as fontes.</p></article>
+          <article class="agent"><span class="model">Gemini</span><div class="pic"><img src="bots/artist.webp" alt="Agente de Direção de arte" loading="lazy"></div><h3>Direção de arte</h3><p>Define o visual e refina os detalhes.</p></article>
+          <article class="agent"><span class="model">ChatGPT</span><div class="pic"><img src="bots/support.webp" alt="Agente de Atendimento" loading="lazy"></div><h3>Atendimento</h3><p>Organiza dúvidas e prepara respostas.</p></article>
+          <article class="agent"><span class="model">Claude</span><div class="pic"><img src="bots/graduate.webp" alt="Agente de Conhecimento" loading="lazy"></div><h3>Conhecimento</h3><p>Transforma documentos em guias claros.</p></article>
+          <article class="agent"><span class="model">ChatGPT</span><div class="pic"><img src="bots/builder.webp" alt="Agente de Operações" loading="lazy"></div><h3>Operações</h3><p>Estrutura processos e acompanha cada etapa.</p></article>
+          <article class="agent"><span class="model">Claude</span><div class="pic"><img src="bots/inventor.webp" alt="Agente de Automações" loading="lazy"></div><h3>Automações</h3><p>Conecta ferramentas e monta rotinas.</p></article>
+        </div>
+        <div class="team-ctrl">
+          <button class="rail-btn" type="button" data-scroll="-1" aria-label="Agentes anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="rail-btn" type="button" data-scroll="1" aria-label="Próximos agentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="points reveal">
+        <div class="point"><b>Memória própria</b><span>O contexto de cada agente acompanha as próximas conversas.</span></div>
+        <div class="point"><b>Modelo por agente</b><span>Escolha entre Claude, ChatGPT e Gemini.</span></div>
+        <div class="point"><b>Conversas em grupo</b><span>Você e seus agentes trabalhando na mesma discussão.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="trabalho">
+    <div class="wrap">
+      <div class="s-head reveal">
+        <span class="kicker">O trabalho</span>
+        <h2>Da conversa ao trabalho feito.</h2>
+        <p>Organize as etapas, acompanhe as entregas e participe onde sua decisão faz diferença.</p>
+      </div>
+      <div class="reveal">
+        <div class="tabs" role="tablist" aria-label="Recursos">
+          <button class="tab" role="tab" id="t-q" aria-selected="true" aria-controls="work-panel" data-tab="quadros">Quadros</button>
+          <button class="tab" role="tab" id="t-f" aria-selected="false" aria-controls="work-panel" data-tab="fluxos" tabindex="-1">Fluxos</button>
+          <button class="tab" role="tab" id="t-d" aria-selected="false" aria-controls="work-panel" data-tab="dados" tabindex="-1">Dados</button>
+        </div>
+        <div class="work">
+          <div class="work-copy" id="work-copy" aria-live="polite"></div>
+          <div class="window" style="transform:none">
+            <div class="titlebar"><i></i><i></i><i></i><span id="work-title">Quadro · Campanha</span></div>
+            <div class="panel on" id="work-panel" role="tabpanel"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRAS -->
+  <section>
+    <div class="wrap">
+      <div class="s-head reveal"><span class="kicker">E mais</span><h2>Seu time pode fazer mais.</h2></div>
+      <div class="extras">
+        <div class="extra reveal"><img src="bots/explorer.webp" alt=""><span class="lab">Loja</span><h3>Encontre o próximo reforço.</h3><p>Contrate agentes e adicione integrações e skills ao seu time.</p></div>
+        <div class="extra reveal"><img src="bots/wizard.webp" alt=""><span class="lab">Rotinas</span><h3>Dê horário ao que se repete.</h3><p>Programe tarefas para os momentos certos.</p><p class="fine">Mantenha o app aberto e o computador acordado para executar as rotinas.</p></div>
+        <div class="extra reveal"><img src="bots/astronaut.webp" alt=""><span class="lab">Atualizações</span><h3>Seu app continua evoluindo.</h3><p>Quando sai versão nova, o app baixa, faz backup e pede só um “Reiniciar”.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section id="instalar">
+    <div class="wrap">
+      <div class="install reveal">
+        <div class="crew" aria-hidden="true"><img src="bots/headphones.webp" alt=""><img src="bots/sunglasses.webp" alt=""><img src="bots/hero.webp" alt=""></div>
+        <span class="kicker">Instalação</span>
+        <h2>Seu próximo passo é abrir o app.</h2>
+        <div class="tabs os-tabs" role="tablist" aria-label="Sistema">
+          <button class="tab" role="tab" id="os-mac" aria-selected="true" aria-controls="steps-mac">Mac</button>
+          <button class="tab" role="tab" id="os-win" aria-selected="false" aria-controls="steps-win" tabindex="-1">Windows</button>
+        </div>
+        <ol class="steps" id="steps-mac" role="tabpanel" aria-labelledby="os-mac">
+          <li><b>Baixe e instale.</b><span>Entre no GitHub se pedir, abra o <kbd>.dmg</kbd> e arraste o AutoForce Agentes para Aplicativos.</span></li>
+          <li><b>Libere na primeira vez.</b><span>O macOS avisa que o app não foi verificado: Ajustes do Sistema → Privacidade e Segurança → <b>Abrir Mesmo Assim</b>.</span></li>
+          <li><b>Abra e escolha “Este computador”.</b><span>Crie sua conta e deixe o app preparar tudo (uns 3 GB na primeira vez).</span></li>
+          <li><b>Prepare seu primeiro agente.</b><span>Conecte o modelo que você usa, defina uma função e comece a conversa.</span></li>
+        </ol>
+        <ol class="steps" id="steps-win" role="tabpanel" aria-labelledby="os-win" hidden>
+          <li><b>Baixe e rode o instalador.</b><span>Entre no GitHub se pedir e abra o <kbd>.exe</kbd>. Não precisa ser administrador.</span></li>
+          <li><b>Libere na primeira vez.</b><span>Em “O Windows protegeu o computador”, clique em <b>Mais informações → Executar assim mesmo</b>.</span></li>
+          <li><b>Abra e escolha “Este computador”.</b><span>Crie sua conta e espere a primeira preparação. Não precisa de Docker.</span></li>
+          <li><b>Opcional: computador dos bots.</b><span>Para os agentes rodarem comandos e navegador, abra o PowerShell e rode <kbd>wsl --install</kbd>.</span></li>
+        </ol>
+        <div class="ctas">
+          <a class="btn primary" data-mac href="https://github.com/tbritos/agentes-autoforce-releases/releases/latest/download/AutoForce-Agentes-mac.dmg">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
+            <span>Baixar para Mac</span>
+          </a>
+          <a class="btn" data-win href="#instalar" aria-disabled="true" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zm0 13 7.5 1v-7H3zm8.5 1.1L21 21v-8.5h-9.5zm0-15.2v7.1H21V3z"/></svg>
+            <span data-win-label>Windows · Em breve</span>
+          </a>
+        </div>
+        <div class="reqs">
+          <span><b>Mac:</b> chip Apple · macOS 26 ou superior</span>
+          <span><b>Windows:</b> 10/11 de 64 bits · <span data-win-req>versão em breve</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="af-wordmark-branca.svg" alt="AutoForce">
+    <span>Uso pessoal · cada computador tem a sua própria equipe</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Flip to true once the first tested Windows build is published.
+  const WINDOWS_READY = false;
+  const WIN_URL = "https://github.com/tbritos/agentes-autoforce-releases/releases/latest/download/AutoForce-Agentes-windows.exe";
+  const MAC_URL = "https://github.com/tbritos/agentes-autoforce-releases/releases/latest/download/AutoForce-Agentes-mac.dmg";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isWin = /Windows/i.test(navigator.userAgent);
+
+  if (WINDOWS_READY) {
+    document.querySelectorAll("[data-win]").forEach((a) => { a.href = WIN_URL; a.removeAttribute("aria-disabled"); a.removeAttribute("tabindex"); });
+    document.querySelectorAll("[data-win-label]").forEach((s) => (s.textContent = "Baixar para Windows"));
+    document.querySelectorAll("[data-win-req]").forEach((s) => (s.textContent = "disponível"));
+    if (isWin) document.querySelectorAll("[data-win]").forEach((a) => a.classList.add("primary")), document.querySelectorAll("[data-mac]").forEach((a) => a.classList.remove("primary"));
+  }
+  document.querySelectorAll('[aria-disabled="true"]').forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+  document.querySelector("[data-download]").href = isWin && WINDOWS_READY ? WIN_URL : MAC_URL;
+
+  const top = document.getElementById("top");
+  addEventListener("scroll", () => top.classList.toggle("scrolled", scrollY > 8), { passive: true });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // Hero chat: messages arrive one after another, once
+  const items = [...document.querySelectorAll("#msgs .msg"), document.getElementById("approval")];
+  items.forEach((el, i) => setTimeout(() => el.classList.add("in"), reduce ? 0 : 450 + i * 650));
+
+  // Team strip controls
+  const team = document.getElementById("team");
+  document.querySelectorAll("[data-scroll]").forEach((b) => b.addEventListener("click", () => {
+    const card = team.querySelector(".agent");
+    team.scrollBy({ left: Number(b.dataset.scroll) * (card.offsetWidth + 16) * 2, behavior: reduce ? "auto" : "smooth" });
+  }));
+
+  // Work tabs
+  const scenes = {
+    quadros: {
+      title: "Quadro · Campanha",
+      copy: "<h3>Cada coluna, um responsável.</h3><p>Distribua as etapas entre agentes e veja o andamento no Kanban. As revisões que precisam de você esperam por você.</p>",
+      html: `<div class="board">
+        <div class="col"><div class="col-h"><img src="bots/detective.webp" alt="">Preparar<span class="n">2</span></div>
+          <div class="card">Briefing da Black Friday<div class="bar"><i style="width:80%"></i></div></div>
+          <div class="card">Pesquisa de concorrentes<div class="bar"><i style="width:45%"></i></div></div></div>
+        <div class="col"><div class="col-h"><img src="bots/artist.webp" alt="">Produzir<span class="n">2</span></div>
+          <div class="card">Peças do feed e stories<div class="bar"><i style="width:60%"></i></div></div>
+          <div class="card">Copy dos anúncios<div class="bar"><i style="width:30%"></i></div></div></div>
+        <div class="col"><div class="col-h"><img src="bots/sunglasses.webp" alt="">Revisar<span class="n">1</span></div>
+          <div class="card you">Campanha completa<em>Aguardando você</em></div></div>
+      </div>`,
+    },
+    fluxos: {
+      title: "Fluxo · Toda segunda, 9h",
+      copy: "<h3>O próximo passo passa por você.</h3><p>Encadeie tarefas, dê horário ao fluxo e inclua aprovação humana nos pontos que escolher. Peça a um agente e ele monta o fluxo pra você.</p>",
+      html: `<div class="flow">
+        <div class="step"><img src="bots/detective.webp" alt="">Pesquisar<small>Pesquisa</small></div><span class="arrow">→</span>
+        <div class="step"><img src="bots/graduate.webp" alt="">Produzir<small>Conhecimento</small></div><span class="arrow">→</span>
+        <div class="step you"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>Sua aprovação<small>Você</small></div><span class="arrow">→</span>
+        <div class="step"><img src="bots/support.webp" alt="">Finalizar<small>Atendimento</small></div>
+      </div>`,
+    },
+    dados: {
+      title: "Painel · Leads por origem",
+      copy: "<h3>Os agentes preenchem. Você acompanha.</h3><p>Reúna informações em tabelas e veja os resultados em gráficos que se atualizam sozinhos.</p>",
+      html: `<div class="data">
+        <table><thead><tr><th>Tarefa</th><th>Responsável</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Relatório semanal</td><td>Operações</td><td><span class="pill ok">Feito</span></td></tr>
+          <tr><td>Leads do site</td><td>Automações</td><td><span class="pill ok">Feito</span></td></tr>
+          <tr><td>Resumo de reuniões</td><td>Conhecimento</td><td><span class="pill wip">Em andamento</span></td></tr>
+          <tr><td>Respostas do suporte</td><td>Atendimento</td><td><span class="pill wip">Em andamento</span></td></tr>
+        </tbody></table>
+        <div class="chart"><b>Leads por origem</b>
+          <div class="bars"><div style="height:62%"></div><div style="height:88%"></div><div style="height:45%"></div><div style="height:70%"></div></div>
+          <div class="bars-lab"><span>Site</span><span>Ads</span><span>Indic.</span><span>Social</span></div></div>
+      </div>`,
+    },
+  };
+  const panel = document.getElementById("work-panel");
+  const copy = document.getElementById("work-copy");
+  const title = document.getElementById("work-title");
+  const tabs = [...document.querySelectorAll("[data-tab]")];
+  function showScene(key, focus) {
+    const s = scenes[key];
+    tabs.forEach((t) => { const on = t.dataset.tab === key; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    panel.setAttribute("aria-labelledby", tabs.find((t) => t.dataset.tab === key).id);
+    panel.classList.add("fade"); panel.classList.remove("on");
+    setTimeout(() => { panel.innerHTML = s.html; copy.innerHTML = s.copy; title.textContent = s.title; panel.classList.remove("fade"); requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add("on"))); }, reduce ? 0 : 180);
+  }
+  function arrowKeys(list, show) {
+    list.forEach((t, i) => t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = list[(i + (e.key === "ArrowRight" ? 1 : list.length - 1)) % list.length]; show(n, true);
+    }));
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => showScene(t.dataset.tab)));
+  arrowKeys(tabs, (t, f) => showScene(t.dataset.tab, f));
+  showScene("quadros");
+
+  // OS tabs in the install card
+  const osTabs = [document.getElementById("os-mac"), document.getElementById("os-win")];
+  function showOs(t, focus) {
+    osTabs.forEach((b) => { const on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
+    if (focus) t.focus();
+  }
+  osTabs.forEach((t) => t.addEventListener("click", () => showOs(t)));
+  arrowKeys(osTabs, showOs);
+  if (isWin) showOs(osTabs[1]);
+})();
+</script>
+</body>
+</html>
