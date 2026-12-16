@@ -273,7 +273,7 @@
       <div class="mate m3"><img src="bots/astronaut.webp" alt=""></div>
     </div>
     <div class="wrap">
-      <span class="eyebrow"><span class="dot"></span>Mac · Windows em breve · atualiza sozinho</span>
+      <span class="eyebrow"><span class="dot"></span>Mac · Windows beta · atualiza sozinho</span>
       <h1>Seu time inteiro, <span class="silver">no seu computador.</span></h1>
       <p class="lead">O Autopilot organiza o trabalho e comanda uma equipe de agentes com memória, modelo e função próprios. Você conversa, eles fazem — e só te chamam para o que importa.</p>
       <div class="ctas">
@@ -424,7 +424,7 @@
         </div>
         <div id="panel-win" role="tabpanel" aria-labelledby="os-win" hidden>
           <div class="term-label">Pelo terminal <span>· o jeito mais rápido</span></div>
-          <div class="term off"><code><span class="prompt">$</span> irm https://tbritos.github.io/agentes-autoforce-download/install.ps1 | iex</code><span class="soon">em breve</span></div>
+          <div class="term"><code><span class="prompt">$</span> irm https://tbritos.github.io/agentes-autoforce-download/install.ps1 | iex</code><button class="copy" type="button" data-copy="irm https://tbritos.github.io/agentes-autoforce-download/install.ps1 | iex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar</span></button></div>
           <p class="term-note">Cole no PowerShell. Instala sem precisar ser administrador.</p>
           <div class="or"><span>ou passo a passo</span></div>
         <ol class="steps" id="steps-win">
@@ -458,7 +458,7 @@
 <script>
 (() => {
   // Flip to true once the first tested Windows build is published.
-  const WINDOWS_READY = false;
+  const WINDOWS_READY = true;
   const WIN_URL = "https://github.com/tbritos/agentes-autoforce-releases/releases/latest/download/AutoForce-Agentes-windows.exe";
   const MAC_URL = "https://github.com/tbritos/agentes-autoforce-releases/releases/latest/download/AutoForce-Agentes-mac.dmg";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -466,8 +466,8 @@
 
   if (WINDOWS_READY) {
     document.querySelectorAll("[data-win]").forEach((a) => { a.href = WIN_URL; a.removeAttribute("aria-disabled"); a.removeAttribute("tabindex"); });
-    document.querySelectorAll("[data-win-label]").forEach((s) => (s.textContent = "Baixar para Windows"));
-    document.querySelectorAll("[data-win-req]").forEach((s) => (s.textContent = "disponível"));
+    document.querySelectorAll("[data-win-label]").forEach((s) => (s.textContent = "Baixar para Windows · beta"));
+    document.querySelectorAll("[data-win-req]").forEach((s) => (s.textContent = "beta"));
     if (isWin) { document.querySelectorAll("[data-win]").forEach((a) => a.classList.add("primary")); document.querySelectorAll("[data-mac]").forEach((a) => a.classList.remove("primary")); }
   }
   document.querySelectorAll('[aria-disabled="true"]').forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
